@@ -72,15 +72,20 @@ curl https://stitch.tun.zone/health
 
 ## Tech-Debt im Auge behalten
 
-[`docs/tech-debt.md`](docs/tech-debt.md) ist die lebende Liste. Aktuell:
+[`docs/tech-debt.md`](docs/tech-debt.md) ist die lebende Liste plus
+Audit-Trail. Stand:
 
-- **V5 Pipeline-Integration-Bugs** — alle vier gefixt (April 2026), als
-  Postmortem-Lessons archiviert.
-- **System-Python ohne venv** — bewusste Minimal-Entscheidung, dokumentiert.
-  Verschiebung auf venv ist eigener Sprint, nicht für Production-Stability
-  zwingend.
-- **Kein `/static/`-Block in nginx** — Future-Concern für V6+, sobald
-  Frontend-Assets dazukommen.
+- ✅ **V5 Pipeline-Integration-Bugs** — alle vier gefixt (April 2026),
+  als Postmortem-Lessons archiviert. Pattern: Field-Naming-Mismatches
+  zwischen Stufen.
+- ✅ **Deploy-Pipeline-Bugs** — vier in Phase 3 gefixt (Mai 2026):
+  Multi-Line-Args via SSH brauchen base64; macOS-rsync 2.6.x kennt
+  `--chown`/`--chmod` nicht; post-sync Ownership-Step server-seitig
+  ist robuster; Smoke-Regex muss formatiertes JSON vertragen.
+- 🟡 **System-Python ohne venv** — bewusste Minimal-Entscheidung,
+  dokumentiert. Verschiebung auf venv ist eigener Sprint.
+- 🟡 **Kein `/static/`-Block in nginx** — Future-Concern für V6+,
+  sobald Frontend-Assets dazukommen.
 
 ## Nutzer
 
