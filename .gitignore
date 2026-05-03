@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build / dist
+build/
+dist/
+*.egg
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Embroidery output — Stick-Maschinen-Code-Files gehören NIE ins Repo
+*.dst
+*.dsb
+*.exp
+*.pes
+*.jef
+*.vp3
+*.xxx
+output/
+out/
+renders/
+previews/
+
+# Generated PNGs/JPGs aus Pipeline-Renderings (Pipeline-Output, kein Asset)
+generated/
+
+# Logs
+*.log
+logs/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Claude Code / local agent state (do not commit)
+.claude/
