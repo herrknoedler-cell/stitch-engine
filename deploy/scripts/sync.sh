@@ -116,9 +116,6 @@ echo ""
 echo "→ Dry-Run gegen $SRV:$REMOTE_PATH/"
 
 DRY_OUT=$(rsync -av --dry-run --delete --delete-excluded \
-  --no-perms --no-owner --no-group \
-  --chown=www-data:www-data \
-  --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$REMOTE_PATH/" 2>&1) || {
@@ -199,15 +196,23 @@ fi
 
 # --- real rsync --------------------------------------------------------------
 echo ""
-echo "→ Applying rsync (echter Sync mit --delete --delete-excluded + chown/chmod)..."
+echo "→ Applying rsync (echter Sync mit --delete --delete-excluded)..."
 rsync -a --delete --delete-excluded \
-  --no-perms --no-owner --no-group \
-  --chown=www-data:www-data \
-  --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$REMOTE_PATH/"
 echo "  ✓ rsync done."
+
+# --- post-rsync: chown + chmod (server-side) ---------------------------------
+# rsync -a überträgt Owner/Perms vom Mac (UID 501, oft 600) — Service läuft als
+# www-data, würde "Permission denied" beim Lesen werfen. Daher explizit normaliseren.
+# Nicht via rsync-Flags --chown/--chmod, weil macOS-rsync 2.6.x die nicht kennt.
+echo ""
+echo "→ Normalize Owner + Perms (www-data:www-data, 755/644)"
+$SSH_CMD "$SRV" "chown -R www-data:www-data '$REMOTE_PATH' && \
+                 find '$REMOTE_PATH' -type d -exec chmod 755 {} + && \
+                 find '$REMOTE_PATH' -type f -exec chmod 644 {} +"
+echo "  ✓ done."
 
 # --- systemd restart ---------------------------------------------------------
 echo ""
