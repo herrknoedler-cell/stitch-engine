@@ -116,6 +116,9 @@ echo ""
 echo "→ Dry-Run gegen $SRV:$REMOTE_PATH/"
 
 DRY_OUT=$(rsync -av --dry-run --delete --delete-excluded \
+  --no-perms --no-owner --no-group \
+  --chown=www-data:www-data \
+  --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$REMOTE_PATH/" 2>&1) || {
@@ -196,8 +199,11 @@ fi
 
 # --- real rsync --------------------------------------------------------------
 echo ""
-echo "→ Applying rsync (echter Sync mit --delete --delete-excluded)..."
+echo "→ Applying rsync (echter Sync mit --delete --delete-excluded + chown/chmod)..."
 rsync -a --delete --delete-excluded \
+  --no-perms --no-owner --no-group \
+  --chown=www-data:www-data \
+  --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$REMOTE_PATH/"
