@@ -119,7 +119,7 @@ EXCLUDES=(
 echo ""
 echo "→ Dry-Run gegen $SRV:$DST"
 
-DRY_OUT=$(rsync -av --dry-run --delete \
+DRY_OUT=$(rsync -av --dry-run --delete --delete-excluded \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$DST" 2>&1) || {
@@ -163,8 +163,8 @@ echo "  ✓ Backup erstellt."
 
 # --- real rsync --------------------------------------------------------------
 echo ""
-echo "→ Applying rsync (echter Sync mit --delete)..."
-rsync -a --delete \
+echo "→ Applying rsync (echter Sync mit --delete --delete-excluded)..."
+rsync -a --delete --delete-excluded \
   "${INCLUDES[@]}" "${EXCLUDES[@]}" \
   -e "$SSH_CMD" \
   ./ "$SRV:$DST"
