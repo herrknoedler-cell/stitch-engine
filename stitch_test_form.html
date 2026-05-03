@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STITCH.TEST – Testformular</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F2F2F7;
+      --card:     #FFFFFF;
+      --border:   #D1D1D6;
+      --accent:   #E30613;
+      --text:     #1C1C1E;
+      --sub:      #6C6C70;
+      --inp-bg:   #F9F9F9;
+      --inp-bd:   #C7C7CC;
+      --focus:    #E30613;
+      --ok:       #34C759;
+      --warn:     #FF9500;
+      --radius:   10px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── Header ── */
+    .header {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-dot {
+      width: 11px; height: 11px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .header-sub {
+      font-size: 12px;
+      color: var(--sub);
+      margin-top: 1px;
+    }
+
+    /* ── Form wrapper ── */
+    form {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Section card ── */
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .section-head {
+      padding: 13px 18px;
+      background: #F9F9F9;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sub);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-head .sec-letter {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 20px; height: 20px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .section-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── Grid row ── */
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 500px) {
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ── Field ── */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    label .opt {
+      font-weight: 400;
+      color: var(--sub);
+      font-size: 11px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--inp-bg);
+      border: 1px solid var(--inp-bd);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s;
+      -webkit-appearance: none;
+    }
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--focus);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+    textarea.large { min-height: 130px; }
+
+    /* ── Rating sliders ── */
+    .rating-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+    }
+    @media (max-width: 460px) {
+      .rating-grid { grid-template-columns: 1fr; }
+    }
+    .rating-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rating-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rating-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .rating-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 18px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #E5E5EA;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ── Checkbox row ── */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    input[type="checkbox"] {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      border: 2px solid var(--inp-bd);
+      cursor: pointer;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
+    .checkbox-row label {
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* ── File upload ── */
+    .upload-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .upload-zone {
+      border: 1.5px dashed var(--inp-bd);
+      border-radius: 7px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      background: var(--inp-bg);
+    }
+    .upload-zone:hover {
+      border-color: var(--accent);
+      background: #FFF5F5;
+    }
+    .upload-zone.has-file {
+      border-color: var(--ok);
+      background: #F0FFF4;
+    }
+    .upload-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .upload-text { font-size: 13px; color: var(--sub); }
+    .upload-text strong { color: var(--text); font-weight: 600; }
+    input[type="file"] { display: none; }
+
+    /* ── Submit ── */
+    .submit-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.88; }
+    .btn-submit:active { opacity: 0.75; }
+    .btn-reset {
+      display: block;
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .btn-reset:hover { color: var(--text); }
+
+    /* ── Success / Error overlay ── */
+    #statusMsg {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    #statusMsg.ok   { background: #F0FFF4; border: 1px solid var(--ok); color: #1a5c2a; }
+    #statusMsg.err  { background: #FFF5F5; border: 1px solid #FF3B30; color: #8B0000; }
+    #statusMsg.vis  { display: block; }
+
+    .hint { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-dot"></div>
+  <div>
+    <div class="header-title">STITCH.TEST</div>
+    <div class="header-sub">Strukturierte Testerfassung · V1</div>
+  </div>
+</div>
+
+<div id="statusMsg"></div>
+
+<form id="testForm" enctype="multipart/form-data" novalidate>
+
+  <!-- A: Basisdaten -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">A</span> Basisdaten
+    </div>
+    <div class="section-body">
+      <div class="row-2">
+        <div class="field">
+          <label for="project">Projektname</label>
+          <input type="text" id="project" name="project" placeholder="z.B. VOYAGER Logo" required>
+        </div>
+        <div class="field">
+          <label for="motiv">Motivname</label>
+          <input type="text" id="motiv" name="motiv" placeholder="z.B. Buchstabe V" required>
+        </div>
+      </div>
+      <div class="row-3">
+        <div class="field">
+          <label for="datum">Datum</label>
+          <input type="date" id="datum" name="datum" required>
+        </div>
+        <div class="field">
+          <label for="sticker">Sticker</label>
+          <input type="text" id="sticker" name="sticker" placeholder="Name" required>
+        </div>
+        <div class="field">
+          <label for="maschine">Maschine</label>
+          <input type="text" id="maschine" name="maschine" placeholder="z.B. Brother PR670E">
+        </div>
+      </div>
+      <div class="row-3">
+        <div class="field">
+          <label for="material">Material / Stoff</label>
+          <input type="text" id="material" name="material" placeholder="z.B. Baumwolle 150g">
+        </div>
+        <div class="field">
+          <label for="garn">Garn</label>
+          <input type="text" id="garn" name="garn" placeholder="z.B. Madeira #1000">
+        </div>
+        <div class="field">
+          <label for="groesse">Größe (mm)</label>
+          <input type="text" id="groesse" name="groesse" placeholder="z.B. 80 × 40">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B: Technische Umsetzung -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">B</span> Technische Umsetzung
+    </div>
+    <div class="section-body">
+      <div class="row-2">
+        <div class="field">
+          <label for="sticharten">Sticharten</label>
+          <input type="text" id="sticharten" name="sticharten" placeholder="Run / Satin / Fill">
+        </div>
+        <div class="field">
+          <label for="winkel">Winkel</label>
+          <input type="text" id="winkel" name="winkel" placeholder="z.B. 0° Satin, 45° Fill">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="dichte">Dichte / Pitch</label>
+          <input type="text" id="dichte" name="dichte" placeholder="z.B. 0.4 mm Pitch">
+        </div>
+        <div class="field">
+          <label for="unterleger">Unterleger</label>
+          <input type="text" id="unterleger" name="unterleger" placeholder="z.B. Centerline, Edge Walk">
+        </div>
+      </div>
+      <div class="field">
+        <label for="reihenfolge">Reihenfolge <span class="opt">(Stitch Sequence)</span></label>
+        <textarea id="reihenfolge" name="reihenfolge" placeholder="z.B. 1. Unterleger Run, 2. Satin V-Linker Arm, 3. Satin V-Rechter Arm …"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- C: Begründung -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">C</span> Begründung
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label for="begruendung">Warum wurde das so umgesetzt?</label>
+        <textarea id="begruendung" name="begruendung" class="large"
+          placeholder="Begründe die technischen Entscheidungen: Stichtypen, Winkel, Reihenfolge, Unterleger …"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- D: Bewertung -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">D</span> Bewertung (1 – 10)
+    </div>
+    <div class="section-body">
+      <div class="rating-grid">
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Optik</span>
+            <span class="rating-val" id="val-optik">5</span>
+          </div>
+          <input type="range" name="rating_optik" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-optik').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Kantenqualität</span>
+            <span class="rating-val" id="val-kante">5</span>
+          </div>
+          <input type="range" name="rating_kante" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-kante').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Gleichmäßigkeit</span>
+            <span class="rating-val" id="val-gleich">5</span>
+          </div>
+          <input type="range" name="rating_gleichmaessigkeit" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-gleich').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Detailtreue</span>
+            <span class="rating-val" id="val-detail">5</span>
+          </div>
+          <input type="range" name="rating_detailtreue" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-detail').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Haptik</span>
+            <span class="rating-val" id="val-haptik">5</span>
+          </div>
+          <input type="range" name="rating_haptik" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-haptik').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Stabilität</span>
+            <span class="rating-val" id="val-stabilitaet">5</span>
+          </div>
+          <input type="range" name="rating_stabilitaet" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-stabilitaet').textContent=this.value">
+        </div>
+        <div class="rating-item">
+          <div class="rating-header">
+            <span class="rating-label">Effizienz</span>
+            <span class="rating-val" id="val-effizienz">5</span>
+          </div>
+          <input type="range" name="rating_effizienz" min="1" max="10" value="5"
+                 oninput="document.getElementById('val-effizienz').textContent=this.value">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E: Beobachtungen -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">E</span> Beobachtungen
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label for="gut">Was ist gut gelungen?</label>
+        <textarea id="gut" name="obs_gut" placeholder="Positive Beobachtungen …"></textarea>
+      </div>
+      <div class="field">
+        <label for="probleme">Wo gibt es Probleme?</label>
+        <textarea id="probleme" name="obs_probleme" placeholder="Fehler, Unregelmäßigkeiten, Schwachstellen …"></textarea>
+      </div>
+      <div class="field">
+        <label for="aenderungen">Was würdest du ändern?</label>
+        <textarea id="aenderungen" name="obs_aenderungen" placeholder="Verbesserungsvorschläge, nächste Iteration …"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- F: Produktionsstatus -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">F</span> Produktionsstatus
+    </div>
+    <div class="section-body">
+      <div class="checkbox-row">
+        <input type="checkbox" id="produktionsreif" name="produktionsreif" value="ja">
+        <label for="produktionsreif">Produktionsreif</label>
+      </div>
+      <div class="field">
+        <label for="prod_begruendung">Begründung</label>
+        <textarea id="prod_begruendung" name="prod_begruendung"
+          placeholder="Warum ist das Motiv produktionsreif / noch nicht produktionsreif?"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- G: Datei-Upload -->
+  <div class="section">
+    <div class="section-head">
+      <span class="sec-letter">G</span> Datei-Upload
+    </div>
+    <div class="section-body">
+
+      <div class="upload-field">
+        <label>Stickprogramm <span class="opt">(optional – .jef, .pes, .dst, .svg, …)</span></label>
+        <div class="upload-zone" onclick="document.getElementById('file_programm').click()"
+             id="zone_programm">
+          <span class="upload-icon">🪡</span>
+          <div class="upload-text"><strong>Datei wählen</strong> oder hierher ziehen</div>
+        </div>
+        <input type="file" id="file_programm" name="file_programm"
+               accept=".jef,.pes,.dst,.exp,.vp3,.svg,.json"
+               onchange="updateZone('zone_programm', this)">
+      </div>
+
+      <div class="upload-field">
+        <label>Screenshot Software <span class="opt">(optional)</span></label>
+        <div class="upload-zone" onclick="document.getElementById('file_screenshot').click()"
+             id="zone_screenshot">
+          <span class="upload-icon">🖥️</span>
+          <div class="upload-text"><strong>Datei wählen</strong> oder hierher ziehen</div>
+        </div>
+        <input type="file" id="file_screenshot" name="file_screenshot"
+               accept="image/*"
+               onchange="updateZone('zone_screenshot', this)">
+      </div>
+
+      <div class="row-2">
+        <div class="upload-field">
+          <label>Foto Vorderseite</label>
+          <div class="upload-zone" onclick="document.getElementById('file_front').click()"
+               id="zone_front">
+            <span class="upload-icon">📷</span>
+            <div class="upload-text"><strong>Foto wählen</strong></div>
+          </div>
+          <input type="file" id="file_front" name="file_front"
+                 accept="image/*" capture="environment"
+                 onchange="updateZone('zone_front', this)">
+        </div>
+        <div class="upload-field">
+          <label>Foto Rückseite</label>
+          <div class="upload-zone" onclick="document.getElementById('file_back').click()"
+               id="zone_back">
+            <span class="upload-icon">🔄</span>
+            <div class="upload-text"><strong>Foto wählen</strong></div>
+          </div>
+          <input type="file" id="file_back" name="file_back"
+                 accept="image/*" capture="environment"
+                 onchange="updateZone('zone_back', this)">
+        </div>
+      </div>
+
+      <div class="upload-field">
+        <label>Detailbilder <span class="opt">(mehrere erlaubt)</span></label>
+        <div class="upload-zone" onclick="document.getElementById('file_details').click()"
+             id="zone_details">
+          <span class="upload-icon">🔍</span>
+          <div class="upload-text"><strong>Dateien wählen</strong> – mehrere möglich</div>
+        </div>
+        <input type="file" id="file_details" name="file_details"
+               accept="image/*" multiple
+               onchange="updateZone('zone_details', this)">
+        <div class="hint">Kamera, Screenshots, beliebige Detailaufnahmen</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button type="submit" class="btn-submit">💾 Test speichern</button>
+    <button type="button" class="btn-reset" onclick="resetForm()">Formular zurücksetzen</button>
+  </div>
+
+</form>
+
+<script>
+  // Heutiges Datum vorausfüllen
+  document.getElementById('datum').valueAsDate = new Date();
+
+  // Upload-Zone: Dateiname anzeigen
+  function updateZone(zoneId, input) {
+    const zone = document.getElementById(zoneId);
+    if (!input.files || input.files.length === 0) {
+      zone.classList.remove('has-file');
+      return;
+    }
+    zone.classList.add('has-file');
+    const names = Array.from(input.files).map(f => f.name).join(', ');
+    const short = names.length > 50 ? names.slice(0, 48) + '…' : names;
+    zone.querySelector('.upload-text').innerHTML =
+      `<strong>✓ ${input.files.length === 1 ? '1 Datei' : input.files.length + ' Dateien'}</strong>: ${short}`;
+  }
+
+  // Drag & Drop für alle Upload-Zonen
+  document.querySelectorAll('.upload-zone').forEach(zone => {
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--focus)'; });
+    zone.addEventListener('dragleave', ()  => { zone.style.borderColor = ''; });
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.style.borderColor = '';
+      const inputId = zone.id.replace('zone_', 'file_');
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      input.files = e.dataTransfer.files;
+      updateZone(zone.id, input);
+    });
+  });
+
+  // Formular absenden
+  document.getElementById('testForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('statusMsg');
+    msg.className = ''; msg.style.display = 'none';
+
+    // Pflichtfelder prüfen
+    const required = ['project', 'motiv', 'datum', 'sticker'];
+    for (const id of required) {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.focus();
+        showStatus('err', `Pflichtfeld fehlt: „${el.previousElementSibling?.textContent || id}"`);
+        return;
+      }
+    }
+
+    const data = new FormData(this);
+
+    try {
+      showStatus('ok', '⏳ Wird gespeichert …');
+      const resp = await fetch('/upload', { method: 'POST', body: data });
+      const json = await resp.json();
+      if (!resp.ok) throw new Error(json.error || `HTTP ${resp.status}`);
+      showStatus('ok',
+        `✅ Gespeichert in: <strong>${json.folder}</strong><br>` +
+        `${json.files_saved} Datei(en) hochgeladen · JSON: form.json`
+      );
+    } catch (err) {
+      showStatus('err', `❌ Fehler: ${err.message}`);
+    }
+  });
+
+  function showStatus(type, html) {
+    const msg = document.getElementById('statusMsg');
+    msg.className = `${type} vis`;
+    msg.innerHTML = html;
+    msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetForm() {
+    if (!confirm('Formular wirklich zurücksetzen? Alle Eingaben gehen verloren.')) return;
+    document.getElementById('testForm').reset();
+    document.getElementById('datum').valueAsDate = new Date();
+    document.querySelectorAll('.upload-zone').forEach(z => {
+      z.classList.remove('has-file');
+      z.querySelector('.upload-text').innerHTML = '<strong>Datei wählen</strong> oder hierher ziehen';
+    });
+    document.querySelectorAll('.rating-val').forEach(v => v.textContent = '5');
+    document.getElementById('statusMsg').className = '';
+    document.getElementById('statusMsg').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
