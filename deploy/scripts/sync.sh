@@ -159,13 +159,16 @@ echo "→ Pre-Sync-Backup: $BACKUP_DIR"
 if [ -z "$DELETIONS" ]; then
   echo "  (nichts zu sichern — leere Lösch-Liste)"
 else
-  # Args via bash -s: $1=BACKUP_DIR, $2=REMOTE_PATH, $3=DELETIONS-list
-  # Quoted heredoc (<<'REMOTE') = keine lokale Expansion, kein Backslash-Hell.
-  $SSH_CMD "$SRV" bash -s "$BACKUP_DIR" "$REMOTE_PATH" "$DELETIONS" <<'REMOTE'
+  # Multi-line Args sind nicht ssh-safe (Remote-Shell zerlegt an Newlines).
+  # Daher base64-encoded übergeben, single-line String, decode auf Remote.
+  DELETIONS_B64=$(printf '%s' "$DELETIONS" | base64)
+
+  # Quoted heredoc (<<'REMOTE') — keine lokale Expansion, kein Backslash-Hell.
+  $SSH_CMD "$SRV" bash -s "$BACKUP_DIR" "$REMOTE_PATH" "$DELETIONS_B64" <<'REMOTE'
 set -e
 BACKUP_DIR="$1"
 REMOTE_PATH="$2"
-DELETIONS="$3"
+DELETIONS=$(echo "$3" | base64 -d)
 
 mkdir -p "$BACKUP_DIR"
 
