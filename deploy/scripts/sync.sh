@@ -239,7 +239,7 @@ FAIL_DETAIL=()
 HEALTH_BODY=$(curl -s --max-time 10 -w '\n__CODE__:%{http_code}' "$DOMAIN/health" || echo $'\n__CODE__:000')
 HEALTH_CODE=$(echo "$HEALTH_BODY" | grep '^__CODE__:' | sed 's/^__CODE__://')
 HEALTH_JSON=$(echo "$HEALTH_BODY" | grep -v '^__CODE__:')
-if [ "$HEALTH_CODE" = "200" ] && echo "$HEALTH_JSON" | grep -q '"status":"ok"'; then
+if [ "$HEALTH_CODE" = "200" ] && echo "$HEALTH_JSON" | grep -qE '"status"[[:space:]]*:[[:space:]]*"ok"'; then
   echo "  ✓ 200 + JSON ok    $DOMAIN/health"
 else
   echo "  ✗ code=$HEALTH_CODE body=$HEALTH_JSON  $DOMAIN/health"
